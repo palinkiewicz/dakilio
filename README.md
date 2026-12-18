@@ -1,11 +1,25 @@
-# Dakilio
+<h1 align="center">
+  <img src="fastlane/metadata/android/en-US/images/featureGraphic.png" width="520" alt="Dakilio — A private mood journal" />
+</h1>
 
-A small, private, open-source mood journal for Android. It's an alternative to Daylio, built with
-Jetpack Compose and Material 3 Expressive. Requires Android 10 or newer.
+Dakilio is an open-source mood journal for Android 10 and newer. Check in with a tap, add a
+photo or a few words, and see how your mood changes over time. Your entries stay on your device.
 
+<p align="center">
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/palinkiewicz/dakilio">
   <img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="60" />
 </a>
+</p>
+
+<p align="center">
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="32%" alt="Pick a mood from the five faces above your journal entries" /></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="32%" alt="Tag an entry with feelings and people such as Happy and Friends" /></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="32%" alt="Read a journal note alongside a sunset photo in dark mode" /></a>
+  <br />
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="32%" alt="Compare this week’s mood chart with the previous week" /></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="32%" alt="Search by mood, photos, date or tags" /></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="32%" alt="Set a PIN or password and hide your journal in recent apps" /></a>
+</p>
 
 ## Features
 
@@ -62,7 +76,8 @@ instrumentation directly and copy the output to `app/src/main/generated/baseline
 
 ## Architecture
 
-The project follows the NowInAndroid multi-module layout. It uses Hilt for dependency injection,
+The UI uses Jetpack Compose and Material 3 Expressive. The project follows the NowInAndroid
+multi-module layout. It uses Hilt for dependency injection,
 Room for storage, DataStore for settings, Navigation 3 for navigation, and Coil 3 for local images
 only.
 
