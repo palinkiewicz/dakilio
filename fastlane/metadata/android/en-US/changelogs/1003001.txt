@@ -1,0 +1,1 @@
+The More screen now shows the app icon and a redesigned About section. A one-time thank-you message appears on the tenth launch.

@@ -1,0 +1,13 @@
+Jak mija Ci dzień? Wybierz nastrój, dodaj kilka tagów, opisz ważną chwilę lub dołącz zdjęcie. Jeśli masz mało czasu, wystarczy wybrać nastrój i zapisać wpis.
+
+Sprawdź na wykresie, jak zmieniał się Twój nastrój w tym tygodniu, i porównaj go z poprzednim. Wróć do ulubionych zdjęć lub znajdź wpis po nastroju, tagu, dacie czy fragmencie tekstu.
+
+• Nadawaj nastrojom własne nazwy i kolory.
+• Prowadź osobne dzienniki dla różnych sfer życia.
+• Wyznaczaj tygodniowe cele dla nawyków i ustawiaj przypomnienia.
+• Importuj kopie zapasowe z Daylio lub eksportuj dziennik do pliku PDF albo Markdown.
+• Zapisuj lokalne kopie zapasowe i opcjonalnie chroń je hasłem.
+
+Dakilio działa offline, bez konta i bez uprawnień do korzystania z internetu. Wpisy pozostają na urządzeniu, chyba że je udostępnisz lub wyeksportujesz. Możesz zabezpieczyć dostęp do aplikacji kodem PIN lub hasłem i włączyć odblokowywanie biometryczne.
+
+Aplikacja jest dostępna po polsku i angielsku.

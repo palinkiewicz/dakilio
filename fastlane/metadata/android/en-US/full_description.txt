@@ -1,0 +1,13 @@
+How did today feel? Tap a mood to start an entry. Add a few tags, write about what happened or save a photo. On busy days, a single tap on a mood and a tap to save are enough.
+
+Look back at your week on a mood chart, compare it with the previous week or revisit a favorite photo. Search by feeling, tag, date or words you remember.
+
+• Give moods your own names and colors.
+• Keep separate diaries for different parts of your life.
+• Set weekly habit goals and choose when to get reminders.
+• Import a Daylio backup or export your journal to PDF or Markdown.
+• Save a local backup with an optional password.
+
+Dakilio works offline and needs no account or internet permission. Entries stay on your device unless you choose to share or export them. An optional app lock limits access to the journal screen with a PIN or password and supports biometric unlock.
+
+Available in English and Polish.

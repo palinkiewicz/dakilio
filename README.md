@@ -2,8 +2,12 @@
   <img src="fastlane/metadata/android/en-US/images/featureGraphic.png" width="520" alt="Dakilio — A private mood journal" />
 </h1>
 
-Dakilio is an open-source mood journal for Android 10 and newer. Check in with a tap, add a
-photo or a few words, and see how your mood changes over time. Your entries stay on your device.
+Dakilio is an open-source mood tracker and private journal for Android 10 and newer.
+Log a mood, add a photo or a few words, and see how your mood changes over time.
+It works offline without an account. Switching from Daylio? Import your backup during setup.
+
+**[Download the latest Android APK](https://github.com/palinkiewicz/dakilio/releases/latest)** ·
+[Report an issue](https://github.com/palinkiewicz/dakilio/issues/new)
 
 <p align="center">
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/palinkiewicz/dakilio">
@@ -62,8 +66,9 @@ All three variants install side by side. Debug and preview builds start with sam
 photos) to show the app off; remove them in *Settings → Starter content*. Release builds start
 empty.
 
-Pushing a tag builds the APK on GitHub Actions and attaches it to the release: `v1.2.3` builds a
-release APK, `v1.2.3-preview` a preview one.
+Publishing a GitHub Release triggers the APK build. A tag like `v1.2.3` builds the stable APK
+and `v1.2.3-preview` builds a preview. Before tagging a stable release, follow the
+[store metadata instructions](docs/distribution/README.md#prepare-a-stable-release).
 
 Two scripts rebuild the bundled assets:
 - `python3 -I tools/fetch-icons.py` regenerates the Material Symbols drawables and `DakilioSymbols`
