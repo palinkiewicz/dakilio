@@ -1,8 +1,12 @@
 package pl.dakil.dakilio
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.io.IOException
 import java.time.DayOfWeek
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,11 +27,52 @@ import pl.dakil.dakilio.core.ui.EntryDisplay
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
-    settingsRepository: SettingsRepository,
+    private val settingsRepository: SettingsRepository,
     lockRepository: LockRepository,
     private val onboarding: OnboardingRepository,
     appLock: AppLock,
 ) : ViewModel() {
+    // Retained across configuration changes. A real stop starts another session on return.
+    private var foreground = false
+    var supportDue by mutableStateOf(false)
+        private set
+    var showingSupport by mutableStateOf(false)
+        private set
+
+    fun onStart(fromPicker: Boolean) {
+        if (foreground) return
+        foreground = true
+        if (fromPicker || showingSupport || supportDue) return
+        viewModelScope.launch {
+            try {
+                supportDue = settingsRepository.recordAppOpen()
+            } catch (_: IOException) {
+                // A failed preference write must not block opening the journal.
+            }
+        }
+    }
+
+    fun onStop() {
+        foreground = false
+        dismissSupport()
+    }
+
+    fun showSupport() {
+        if (!supportDue) return
+        supportDue = false
+        viewModelScope.launch {
+            try {
+                showingSupport = settingsRepository.claimSupportPrompt() && foreground
+            } catch (_: IOException) {
+                // Only display after a durable claim.
+            }
+        }
+    }
+
+    fun dismissSupport() {
+        showingSupport = false
+    }
+
     /** Whether the app lock covers the screen; `null` until known, so the first frame never shows the journal. */
     val locked: StateFlow<Boolean?> = appLock.locked
 

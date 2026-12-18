@@ -147,7 +147,7 @@ internal fun TagsScreen(viewModel: TagsViewModel, onBack: () -> Unit) {
         topBar = {
             MediumFlexibleTopAppBar(
                 title = { Text(stringResource(if (reordering) R.string.tags_reorder_title else R.string.tags_title)) },
-                subtitle = { Text(stringResource(if (reordering) R.string.tags_reorder_subtitle else R.string.tags_subtitle)) },
+                subtitle = if (reordering) { { Text(stringResource(R.string.tags_reorder_subtitle)) } } else null,
                 navigationIcon = {
                     IconButton(onClick = { if (reordering) viewModel.stopReorder() else onBack() }) {
                         DakilioIcon(DakilioSymbols.ArrowBack, contentDescription = stringResource(R.string.tags_back))

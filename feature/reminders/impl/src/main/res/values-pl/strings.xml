@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="reminders_title">Przypomnienia</string>
-    <string name="reminders_subtitle">Szturchnięcie we właściwej chwili</string>
     <string name="reminders_back">Wstecz</string>
     <string name="reminders_new">Nowe przypomnienie</string>
     <string name="reminders_hint">Przypomnienie o dzienniku pomija dni, w których ten dziennik ma już wpis. Przypomnienie o nawyku milknie, gdy cel na ten tydzień jest osiągnięty.</string>
     <string name="reminders_empty_title">Nie masz jeszcze przypomnień</string>
-    <string name="reminders_empty_body">Niech coś ci przypomni o wpisie w dzienniku albo o nawyku, o wybranej godzinie i w wybrane dni.</string>
+    <string name="reminders_empty_body">Wybierz dziennik lub nawyk, a potem dni i godzinę.</string>
     <string name="reminders_about_diary">Wpis w dzienniku „%s”</string>
     <string name="reminders_about_habit">Nawyk „%s”</string>
     <string name="reminders_days_every_day">Codziennie</string>

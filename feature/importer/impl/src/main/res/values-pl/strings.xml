@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="import_title">Import z Daylio</string>
-    <string name="import_subtitle">Zabierz ze sobą historię z Daylio</string>
     <string name="import_back">Wstecz</string>
 
     <string name="import_pick_title">Wybierz kopię zapasową Daylio</string>

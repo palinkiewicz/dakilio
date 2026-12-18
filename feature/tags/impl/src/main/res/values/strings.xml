@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tags_title">Tags</string>
-    <string name="tags_subtitle">Group the things that shape your days</string>
     <string name="tags_back">Back</string>
     <string name="tags_new_group">New group</string>
     <string name="tags_add_tag">Add tag</string>

@@ -93,4 +93,15 @@
     <string name="ui_month_prev_year">Poprzedni rok</string>
     <string name="ui_month_next_year">Następny rok</string>
     <string name="ui_month_no_entries">%1$s, brak wpisów</string>
+
+    <string name="ui_like_it">Podoba ci się?</string>
+    <string name="ui_thanks">Dzięki, że korzystasz z Dakilio!</string>
+    <string name="ui_star">Daj gwiazdkę</string>
+    <string name="ui_donate">Wesprzyj</string>
+    <string name="ui_skip">Pomiń</string>
+    <string name="ui_star_github">Daj gwiazdkę na GitHubie</string>
+    <string name="ui_donate_kofi">Wesprzyj na Ko-fi</string>
+    <string name="ui_author_separator">i</string>
+    <string name="ui_version_license">v%1$s · GPL-3.0</string>
+    <string name="ui_link_failed">Nie udało się otworzyć linku</string>
 </resources>

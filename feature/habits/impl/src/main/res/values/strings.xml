@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="habits_title">Habits</string>
-    <string name="habits_subtitle">Keep up with what matters to you</string>
+    <string name="habits_subtitle">Weekly goals</string>
     <string name="habits_back">Back</string>
     <string name="habits_new">New habit</string>
     <string name="habits_hint">Every entry with the habit\'s tag counts, in any diary. A day counts once, however many entries it has.</string>

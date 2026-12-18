@@ -241,6 +241,10 @@ internal class LocalPostRepository @Inject constructor(
 internal class LocalSettingsRepository @Inject constructor(
     private val dataSource: SettingsDataSource,
 ) : SettingsRepository {
+    override suspend fun recordAppOpen() = dataSource.recordAppOpen()
+
+    override suspend fun claimSupportPrompt() = dataSource.claimSupportPrompt()
+
     override val settings: Flow<UserSettings> = dataSource.settings
 
     override suspend fun setThemeMode(mode: ThemeMode) = dataSource.setThemeMode(mode)

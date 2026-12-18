@@ -47,7 +47,6 @@ internal fun DiariesScreen(viewModel: DiariesViewModel, onBack: () -> Unit, onOp
         topBar = {
             MediumFlexibleTopAppBar(
                 title = { Text(stringResource(R.string.diaries_title)) },
-                subtitle = { Text(stringResource(R.string.diaries_subtitle)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         DakilioIcon(DakilioSymbols.ArrowBack, contentDescription = stringResource(R.string.diaries_back))

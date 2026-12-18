@@ -74,6 +74,26 @@ class SettingsDataSource @Inject constructor(
         .map { prefs -> IntroProgress(started = prefs[INTRO_STARTED] ?: false, done = prefs[INTRO_DONE] ?: false) }
         .distinctUntilChanged()
 
+    // Local to this install, outside UserSettings so restoring a journal cannot reset the prompt.
+    suspend fun recordAppOpen(): Boolean {
+        val prefs = dataStore.edit {
+            val count = it[APP_OPENS] ?: 0
+            if (count < SUPPORT_THRESHOLD) it[APP_OPENS] = count + 1
+        }
+        return prefs[APP_OPENS] == SUPPORT_THRESHOLD && prefs[SUPPORT_SHOWN] != true
+    }
+
+    suspend fun claimSupportPrompt(): Boolean {
+        var claimed = false
+        dataStore.edit {
+            if (it[APP_OPENS] == SUPPORT_THRESHOLD && it[SUPPORT_SHOWN] != true) {
+                it[SUPPORT_SHOWN] = true
+                claimed = true
+            }
+        }
+        return claimed
+    }
+
     suspend fun setIntroStarted() {
         dataStore.edit { it[INTRO_STARTED] = true }
     }
@@ -184,6 +204,9 @@ class SettingsDataSource @Inject constructor(
     }
 
     private companion object {
+        const val SUPPORT_THRESHOLD = 10
+        val APP_OPENS = intPreferencesKey("app_opens")
+        val SUPPORT_SHOWN = booleanPreferencesKey("support_shown")
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val LAST_ENTRY_DIARY = longPreferencesKey("last_entry_diary_id")
         val TIMELINE_DIARY = longPreferencesKey("timeline_diary_id")

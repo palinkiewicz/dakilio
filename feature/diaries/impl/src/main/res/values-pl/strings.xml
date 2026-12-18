@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="diaries_title">Dzienniki</string>
-    <string name="diaries_subtitle">Osobne miejsca na różne sfery życia</string>
     <string name="diaries_back">Wstecz</string>
     <string name="diaries_new">Nowy dziennik</string>
     <string name="diaries_edit">Edytuj dziennik</string>

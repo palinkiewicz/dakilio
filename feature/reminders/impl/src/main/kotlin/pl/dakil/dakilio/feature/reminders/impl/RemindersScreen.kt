@@ -94,7 +94,6 @@ internal fun RemindersScreen(viewModel: RemindersViewModel, onBack: () -> Unit) 
         topBar = {
             MediumFlexibleTopAppBar(
                 title = { Text(stringResource(R.string.reminders_title)) },
-                subtitle = { Text(stringResource(R.string.reminders_subtitle)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         DakilioIcon(DakilioSymbols.ArrowBack, contentDescription = stringResource(R.string.reminders_back))

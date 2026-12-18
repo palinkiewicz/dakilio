@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="habits_title">Nawyki</string>
-    <string name="habits_subtitle">Pilnuj tego, co dla ciebie ważne</string>
+    <string name="habits_subtitle">Cele tygodniowe</string>
     <string name="habits_back">Wstecz</string>
     <string name="habits_new">Nowy nawyk</string>
     <string name="habits_hint">Liczy się każdy wpis z tagiem nawyku, w dowolnym dzienniku. Każdy dzień liczy się raz, niezależnie od liczby wpisów.</string>

@@ -7,10 +7,9 @@
     <string name="intro_welcome_title">Witaj w Dakilio</string>
     <string name="intro_welcome_body">Prywatnym dzienniku, którego dane pozostają na Twoim telefonie. Na początek wybierz język – powstaną w nim startowe nastroje oraz tagi.</string>
     <string name="intro_language_header">Język</string>
-    <string name="intro_language_more">Kolejne języki pojawią się już wkrótce.</string>
 
     <!-- Import -->
-    <string name="intro_import_title">Zabierz swój dziennik ze sobą</string>
+    <string name="intro_import_title">Przywróć kopię zapasową</string>
     <string name="intro_import_body">Zacznij od kopii zapasowej zamiast od zera. Jej wpisy, nastroje i tagi zastąpią startową zawartość.</string>
     <string name="intro_import_skip">Zacznij od zera</string>
     <string name="intro_restore_title">Kopia zapasowa Dakilio</string>
@@ -24,8 +23,8 @@
 
     <!-- Tag groups -->
     <string name="intro_groups_title">Wybierz tagi</string>
-    <string name="intro_groups_body">Tagi opisują, z czego składał się twój dzień. Zostaw grupy, które pasują do twojego życia.</string>
-    <string name="intro_groups_hint">Dotknij grupy, żeby ją pominąć. Tagi możesz w każdej chwili dodawać, zmieniać i usuwać w sekcji Więcej → Tagi.</string>
+    <string name="intro_groups_body">Których grup tagów chcesz używać?</string>
+    <string name="intro_groups_hint">Dotknij grupy, żeby ją pominąć. Tagi zmienisz w sekcji Więcej → Tagi.</string>
     <plurals name="intro_groups_count">
         <item quantity="one">%1$d z %2$d grup</item>
         <item quantity="few">%1$d z %2$d grup</item>

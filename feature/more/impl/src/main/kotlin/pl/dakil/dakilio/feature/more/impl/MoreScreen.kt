@@ -1,7 +1,6 @@
 package pl.dakil.dakilio.feature.more.impl
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
@@ -11,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -26,28 +26,26 @@ import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import pl.dakil.dakilio.core.designsystem.component.AppIcon
 import pl.dakil.dakilio.core.designsystem.component.SectionHeader
-import pl.dakil.dakilio.core.designsystem.component.entrance
-import pl.dakil.dakilio.core.designsystem.component.rememberEntrance
-import pl.dakil.dakilio.core.designsystem.theme.decorativeMotion
 import pl.dakil.dakilio.core.designsystem.component.ShapedIcon
+import pl.dakil.dakilio.core.designsystem.component.entrance
 import pl.dakil.dakilio.core.designsystem.component.segmentedItemColors
 import pl.dakil.dakilio.core.designsystem.icon.DakilioIcon
 import pl.dakil.dakilio.core.designsystem.icon.DakilioSymbol
 import pl.dakil.dakilio.core.designsystem.icon.DakilioSymbols
 import pl.dakil.dakilio.core.designsystem.theme.Spacing
 import pl.dakil.dakilio.core.model.LockMethod
+import pl.dakil.dakilio.core.ui.AboutDakilio
 import pl.dakil.dakilio.core.ui.bottomBarPadding
 
 /**
@@ -58,17 +56,11 @@ private data class MoreItem(
     val symbol: DakilioSymbol,
     val title: String,
     val body: String,
-    val onClick: (() -> Unit)? = null,
+    val onClick: () -> Unit,
     val status: String? = null,
     val inUse: Boolean = false,
-    /** The status is a problem the user should look at. */
     val warning: Boolean = false,
-    /** [onClick] opens a web page in the browser rather than a screen of the app. */
-    val external: Boolean = false,
 )
-
-private const val REPO_URL = "https://github.com/palinkiewicz/dakilio"
-private val AUTHORS = listOf("palinkiewicz", "creeper82")
 
 @Composable
 internal fun MoreScreen(
@@ -93,9 +85,6 @@ internal fun MoreScreen(
     val reminders by viewModel.reminderCount.collectAsStateWithLifecycle()
     val autoBackup by viewModel.autoBackup.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val uriHandler = LocalUriHandler.current
-    // Opening a link fails only without a browser; there's nothing better to do then.
-    val open: (String) -> Unit = { url -> runCatching { uriHandler.openUri(url) } }
     val version = remember {
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()
     }
@@ -209,66 +198,27 @@ internal fun MoreScreen(
                 ),
                 modifier = Modifier.entrance(5),
             )
-            Group(
-                stringResource(R.string.more_section_about),
-                listOf(
-                    MoreItem(
-                        DakilioSymbols.Code,
-                        stringResource(R.string.more_source),
-                        stringResource(R.string.more_source_body),
-                        onClick = { open(REPO_URL) },
-                        external = true,
-                    ),
-                ) + AUTHORS.map { login ->
-                    MoreItem(
-                        DakilioSymbols.Person,
-                        login,
-                        stringResource(R.string.more_author),
-                        onClick = { open("https://github.com/$login") },
-                        external = true,
-                    )
-                } + MoreItem(DakilioSymbols.Info, stringResource(R.string.more_version), version),
-                modifier = Modifier.entrance(6),
-            )
+            Column(Modifier.entrance(6)) {
+                SectionHeader(stringResource(R.string.more_section_about))
+                AboutDakilio(version)
+            }
         }
     }
 }
 
 @Composable
 private fun Header() {
-    // The badge turns into place once as the screen first opens, then rests. Decorative, so without
-    // it the badge simply sits still.
-    val decorative = decorativeMotion && rememberEntrance()
-    val turn = remember { Animatable(if (decorative) -120f else 0f) }
-    val turnSpec = MaterialTheme.motionScheme.slowSpatialSpec<Float>()
-    LaunchedEffect(Unit) { turn.animateTo(0f, turnSpec) }
     Column(
         Modifier.fillMaxWidth().padding(top = Spacing.xxl, bottom = Spacing.l),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        ShapedIcon(
-            symbol = DakilioSymbols.Route,
-            polygon = MaterialShapes.Cookie12Sided,
-            size = 96.dp,
-            iconSize = 48.dp,
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            containerRotation = turn.value,
-            modifier = Modifier.entrance(0),
-        )
+        AppIcon(Modifier.size(96.dp).entrance())
         Text(
             stringResource(R.string.more_app_name),
             style = MaterialTheme.typography.displaySmallEmphasized,
             // This screen has no Surface/Scaffold to provide a content color, so set it explicitly.
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.padding(top = Spacing.l),
-        )
-        Text(
-            stringResource(R.string.more_tagline),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            modifier = Modifier.padding(top = Spacing.s, start = Spacing.l, end = Spacing.l),
         )
     }
 }
@@ -343,20 +293,16 @@ private fun Group(title: String, items: List<MoreItem>, modifier: Modifier = Mod
                         }
                     }
                 }
-                if (item.onClick != null) {
-                    SegmentedListItem(
-                        onClick = item.onClick,
-                        shapes = shapes,
-                        colors = segmentedItemColors(),
-                        leadingContent = leading,
-                        supportingContent = supporting,
-                        trailingContent = {
-                            DakilioIcon(if (item.external) DakilioSymbols.OpenInNew else DakilioSymbols.ChevronRight, contentDescription = null)
-                        },
-                    ) { Text(item.title) }
-                } else {
-                    SegmentedListItem(shapes = shapes, colors = segmentedItemColors(), leadingContent = leading, supportingContent = supporting) { Text(item.title) }
-                }
+                SegmentedListItem(
+                    onClick = item.onClick,
+                    shapes = shapes,
+                    colors = segmentedItemColors(),
+                    leadingContent = leading,
+                    supportingContent = supporting,
+                    trailingContent = {
+                        DakilioIcon(DakilioSymbols.ChevronRight, contentDescription = null)
+                    },
+                ) { Text(item.title) }
             }
         }
     }

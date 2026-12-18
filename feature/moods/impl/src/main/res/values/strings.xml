@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="moods_title">Moods</string>
-    <string name="moods_subtitle">Five levels, named your way</string>
+    <string name="moods_subtitle">Names, colors and aliases</string>
     <string name="moods_back">Back</string>
     <string name="moods_hint">Aliases are extra names for a level, like “Sad” next to “Bad”. They share its face and count as that level in Insights. In the editor, tap a selected face again to pick one.</string>
     <string name="moods_no_aliases">No aliases</string>

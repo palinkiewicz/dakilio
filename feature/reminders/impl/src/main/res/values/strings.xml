@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="reminders_title">Reminders</string>
-    <string name="reminders_subtitle">A nudge at the right time</string>
     <string name="reminders_back">Back</string>
     <string name="reminders_new">New reminder</string>
     <string name="reminders_hint">A diary reminder skips days when that diary already has an entry. A habit reminder rests once the week\'s goal is met.</string>
     <string name="reminders_empty_title">No reminders yet</string>
-    <string name="reminders_empty_body">Get a nudge to write in a diary or to keep up a habit, at the time and on the days you choose.</string>
+    <string name="reminders_empty_body">Choose a diary or habit, then set the days and time.</string>
     <string name="reminders_about_diary">Write in %s</string>
     <string name="reminders_about_habit">Keep up %s</string>
     <string name="reminders_days_every_day">Every day</string>

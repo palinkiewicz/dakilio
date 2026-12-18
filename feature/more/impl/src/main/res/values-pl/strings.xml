@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_app_name">Dakilio</string>
-    <string name="more_tagline">Prywatność od podstaw. Bez konta i bez dostępu do internetu – twoje wpisy nigdy nie opuszczają tego urządzenia.</string>
     <string name="more_section_extras">Dodatki</string>
     <string name="more_extras_not_used">Jeszcze nieużywane</string>
     <string name="more_habits">Nawyki</string>
@@ -21,7 +20,7 @@
         <item quantity="other">Ustawione dla %d tagu</item>
     </plurals>
     <string name="more_reminders">Przypomnienia</string>
-    <string name="more_reminders_body">Zachęta do wpisu lub nawyku</string>
+    <string name="more_reminders_body">Powiadomienia o wpisach i nawykach</string>
     <plurals name="more_reminders_status">
         <item quantity="one">%d przypomnienie</item>
         <item quantity="few">%d przypomnienia</item>
@@ -63,11 +62,7 @@
     <string name="more_app_lock_password">Włączona · hasło</string>
     <string name="more_app_lock_pin_biometrics">Włączona · PIN i biometria</string>
     <string name="more_app_lock_password_biometrics">Włączona · hasło i biometria</string>
-    <string name="more_section_about">O aplikacji</string>
-    <string name="more_version">Wersja</string>
-    <string name="more_source">Kod źródłowy</string>
-    <string name="more_source_body">GitHub · GNU GPL v3</string>
-    <string name="more_author">Autor · GitHub</string>
+    <string name="more_section_about">O Dakilio</string>
     <string name="more_sample_title">To są przykładowe wpisy</string>
     <string name="more_sample_body">Pokazują, co potrafi Dakilio. Usuń je, kiedy zechcesz zacząć pisać własną historię.</string>
     <string name="more_sample_manage">Usuń przykłady</string>

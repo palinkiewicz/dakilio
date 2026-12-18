@@ -7,10 +7,9 @@
     <string name="intro_welcome_title">Welcome to Dakilio</string>
     <string name="intro_welcome_body">A private mood journal that stays on this phone. First, pick a language: the starter moods and tags are written in it.</string>
     <string name="intro_language_header">Language</string>
-    <string name="intro_language_more">More languages are on the way.</string>
 
     <!-- Import -->
-    <string name="intro_import_title">Bring your journal along</string>
+    <string name="intro_import_title">Restore a backup</string>
     <string name="intro_import_body">Start from a backup instead of from scratch. Its entries, moods and tags take the place of the starter content.</string>
     <string name="intro_import_skip">Start fresh</string>
     <string name="intro_restore_title">Dakilio backup</string>
@@ -24,8 +23,8 @@
 
     <!-- Tag groups -->
     <string name="intro_groups_title">Pick your tags</string>
-    <string name="intro_groups_body">Tags note what your day was made of. Keep the groups that fit your life.</string>
-    <string name="intro_groups_hint">Tap a group to leave it out. You can add, rename or remove tags any time in More → Tags.</string>
+    <string name="intro_groups_body">Which tag groups do you want to use?</string>
+    <string name="intro_groups_hint">Tap a group to skip it. Edit tags later in More → Tags.</string>
     <plurals name="intro_groups_count">
         <item quantity="one">%1$d of %2$d groups</item>
         <item quantity="other">%1$d of %2$d groups</item>

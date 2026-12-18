@@ -80,16 +80,18 @@ class AppLock @Inject constructor(
         if (_locked.value == false) backgroundedAt = SystemClock.elapsedRealtime()
     }
 
-    fun onForegrounded() {
-        val at = backgroundedAt ?: return
+    /** True for a return from one of our pickers, which continues the current session. */
+    fun onForegrounded(): Boolean {
+        val at = backgroundedAt ?: return false
         backgroundedAt = null
         // Only a launch just before leaving counts; a stale one (the launch failed) doesn't.
         val fromPicker = pickerLaunchedAt?.let { at - it in 0..PICKER_LAUNCH_WINDOW } ?: false
         pickerLaunchedAt = null
-        val current = settings.value ?: return
+        val current = settings.value ?: return fromPicker
         if (AutoLockPolicy.shouldLock(current.enabled, at, SystemClock.elapsedRealtime(), current.autoLock.millis, fromPicker)) {
             lockNow()
         }
+        return fromPicker
     }
 
     private companion object {

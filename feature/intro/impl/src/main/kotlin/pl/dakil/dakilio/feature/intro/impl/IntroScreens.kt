@@ -100,12 +100,6 @@ internal fun LanguageStep(onContinue: () -> Unit) {
                 ) { Text(languageName(language)) }
             }
         }
-        Text(
-            stringResource(R.string.intro_language_more),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = Spacing.l),
-        )
     }
 }
 

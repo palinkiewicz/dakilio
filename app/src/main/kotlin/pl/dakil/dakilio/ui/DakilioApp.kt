@@ -92,9 +92,16 @@ fun DakilioApp(
     onReminderLaunched: (ReminderLaunch) -> Unit = {},
     recapLaunch: RecapLaunch? = null,
     onRecapLaunched: (RecapLaunch) -> Unit = {},
+    supportPrompt: @Composable () -> Unit = {},
 ) {
     val navigationState = rememberNavigationState(topLevelKeys)
     val navigator = remember(navigationState) { Navigator(navigationState) }
+
+    if (navigationState.isAtTopLevel && incomingBackup == null &&
+        reminderLaunch == null && recapLaunch == null && !openAppLock
+    ) {
+        supportPrompt()
+    }
 
     // A shared backup opens its screen where it normally lives (More → Backup & restore for a
     // .dakilio file, More → Import from Daylio for anything else); that screen's ViewModel then

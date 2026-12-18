@@ -14,22 +14,26 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+import pl.dakil.dakilio.core.autobackup.AutoBackupSync
+import pl.dakil.dakilio.core.data.repository.AppLock
+import pl.dakil.dakilio.core.data.repository.IncomingBackups
 import pl.dakil.dakilio.core.designsystem.theme.DakilioTheme
 import pl.dakil.dakilio.core.model.ThemeMode
+import pl.dakil.dakilio.core.notifications.RecapLaunches
+import pl.dakil.dakilio.core.notifications.RecapSync
+import pl.dakil.dakilio.core.notifications.ReminderLaunches
+import pl.dakil.dakilio.core.notifications.ReminderSync
 import pl.dakil.dakilio.core.ui.LocalEntryDisplay
 import pl.dakil.dakilio.core.ui.LocalFirstDayOfWeek
 import pl.dakil.dakilio.core.ui.LocalShowHints
-import pl.dakil.dakilio.core.data.repository.AppLock
-import pl.dakil.dakilio.core.data.repository.IncomingBackups
-import pl.dakil.dakilio.core.notifications.ReminderLaunches
-import pl.dakil.dakilio.core.notifications.ReminderSync
-import pl.dakil.dakilio.core.notifications.RecapLaunches
-import pl.dakil.dakilio.core.notifications.RecapSync
-import pl.dakil.dakilio.core.autobackup.AutoBackupSync
+import pl.dakil.dakilio.core.ui.SupportDialog
 import pl.dakil.dakilio.feature.lock.impl.LockGate
-import javax.inject.Inject
 import pl.dakil.dakilio.ui.DakilioApp
 import pl.dakil.dakilio.ui.IntroFlow
 
@@ -114,6 +118,15 @@ class MainActivity : ComponentActivity() {
                                 onReminderLaunched = reminderLaunches::consume,
                                 recapLaunch = recapLaunch,
                                 onRecapLaunched = recapLaunches::consume,
+                                supportPrompt = {
+                                    if (!isLocked) {
+                                        val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+                                        if (lifecycle == Lifecycle.State.RESUMED && viewModel.supportDue) {
+                                            LaunchedEffect(Unit) { viewModel.showSupport() }
+                                        }
+                                        if (viewModel.showingSupport) SupportDialog(viewModel::dismissSupport)
+                                    }
+                                },
                             )
                         }
                     }
@@ -124,13 +137,16 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        appLock.onForegrounded()
+        viewModel.onStart(fromPicker = appLock.onForegrounded())
     }
 
     override fun onStop() {
         super.onStop()
         // A rotation or a language switch recreates the activity; that isn't leaving the app.
-        if (!isChangingConfigurations) appLock.onBackgrounded()
+        if (!isChangingConfigurations) {
+            viewModel.onStop()
+            appLock.onBackgrounded()
+        }
     }
 
     /**

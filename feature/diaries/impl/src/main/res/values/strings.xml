@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="diaries_title">Diaries</string>
-    <string name="diaries_subtitle">Separate spaces for different parts of life</string>
     <string name="diaries_back">Back</string>
     <string name="diaries_new">New diary</string>
     <string name="diaries_edit">Edit diary</string>

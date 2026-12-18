@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tags_title">Tagi</string>
-    <string name="tags_subtitle">Uporządkuj to, z czego składają się twoje dni</string>
     <string name="tags_back">Wstecz</string>
     <string name="tags_new_group">Nowa grupa</string>
     <string name="tags_add_tag">Dodaj tag</string>

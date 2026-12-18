@@ -208,6 +208,12 @@ interface PhotoRepository {
 }
 
 interface SettingsRepository {
+    /** True when a support prompt is due, including one deferred during an earlier session. */
+    suspend fun recordAppOpen(): Boolean
+
+    /** Only the first caller after the threshold may display the prompt. */
+    suspend fun claimSupportPrompt(): Boolean
+
     val settings: Flow<UserSettings>
 
     suspend fun setThemeMode(mode: ThemeMode)

@@ -92,7 +92,6 @@ internal fun DaylioImportScreen(viewModel: DaylioImportViewModel, onBack: () -> 
         topBar = {
             MediumFlexibleTopAppBar(
                 title = { Text(stringResource(R.string.import_title)) },
-                subtitle = { Text(stringResource(R.string.import_subtitle)) },
                 navigationIcon = {
                     if (!importing) {
                         IconButton(onClick = onBack) {
