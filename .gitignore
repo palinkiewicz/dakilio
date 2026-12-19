@@ -18,5 +18,7 @@ build/
 *.apk
 *.aab
 
-# Personal Claude Code instructions for this machine
+# Claude
+.claude/
+CLAUDE.md
 CLAUDE.local.md
